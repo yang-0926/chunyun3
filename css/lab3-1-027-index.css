@@ -1,0 +1,304 @@
+/* 全局重置 + 高级样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f7f8fa;
+  color: #333;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: 0.2s;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ===================== 头部 ===================== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background: #eb8aa2;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  z-index: 999;
+  color: aquamarine;
+}
+
+.logo {
+  width: 130px;
+  margin-right: 40px;
+}
+
+.nav ul {
+  display: flex;
+  gap: 35px;
+  font-size: 15px;
+  color: #555;
+}
+
+.nav a:hover {
+  color: #3c7eff;
+  font-weight: 500;
+}
+
+/* 用户操作按钮 */
+.user-action button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #3c7eff;
+  color: #fff;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+/* ===================== 登录/注册弹窗（父相子绝实现居中） ===================== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  position: relative;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 350px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.modal-content h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.modal-content input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 12px 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.modal-content button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #eb8aa2;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.switch-tip {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  color: #666;
+}
+
+.switch-tip a {
+  color: #3c7eff;
+}
+
+/* ===================== 主体布局 ===================== */
+.main {
+  width: 1200px;
+  margin: 100px auto 40px;
+  display: flex;
+  gap: 20px;
+}
+
+/* ===================== 左侧分类 ===================== */
+.left-bar {
+  width: 220px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  position: relative;
+}
+
+.left-bar h3 {
+  font-size: 16px;
+  margin-bottom: 16px;
+  color: #222;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.category li {
+  margin: 12px 0;
+}
+
+.category a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: #666;
+}
+
+.category a:hover {
+  background: #e8f3ff;
+  color: #3c7eff;
+  padding-left: 14px;
+}
+
+/* ===================== 中间内容区 ===================== */
+.middle-bar {
+  flex: 1;
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.middle-bar h3 {
+  font-size: 17px;
+  margin: 30px 0 18px;
+  color: #222;
+  font-weight: 600;
+}
+
+.middle-bar h3:first-child {
+  margin-top: 0;
+}
+
+/* 图书卡片 */
+.book-list {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.book-item {
+  width: 150px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  transition: 0.3s;
+  position: relative;
+  background: #fff;
+}
+
+.book-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.book-item img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.book-desc {
+  padding: 10px;
+  font-size: 13px;
+  text-align: center;
+  color: #555;
+}
+
+/* 热门推荐 */
+.hot-recommend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hot-item {
+  flex: 1;
+  min-width: 140px;
+  padding: 12px 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.hot-item:hover {
+  background: #3c7eff;
+  color: #fff;
+}
+
+/* 新书表格 */
+.new-book {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.new-book th,
+.new-book td {
+  padding: 12px 14px;
+  text-align: center;
+  font-size: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.new-book th {
+  background: #f9fafb;
+  font-weight: 500;
+  color: #444;
+}
+
+/* ===================== 右侧广告 ===================== */
+.right-bar {
+  width: 240px;
+}
+
+.ad {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  text-align: center;
+  position: fixed;
+  width: 240px;
+}
+
+.ad img {
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.ad p {
+  font-size: 14px;
+  color: #ff6b81;
+  font-weight: 500;
+  line-height: 1.6;
+}

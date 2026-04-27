@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数字展销平台 - 图书商城</title>
+  <link rel="stylesheet" href="./CSS/lab3-1-027-index.css">
+</head>
+<body>
+  <!-- 登录/注册弹窗（父相子绝实现居中） -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <!-- 登录表单 -->
+      <div id="loginForm">
+        <h2>用户登录</h2>
+        <input type="text" id="loginUsername" placeholder="请输入用户名">
+        <input type="password" id="loginPassword" placeholder="请输入密码">
+        <button onclick="handleLogin()">登录</button>
+        <p class="switch-tip">还没有账号？<a href="javascript:;" onclick="showRegister()">立即注册</a></p>
+      </div>
+
+      <!-- 注册表单（默认隐藏） -->
+      <div id="registerForm" style="display: none;">
+        <h2>用户注册</h2>
+        <input type="text" id="regUsername" placeholder="请设置用户名">
+        <input type="password" id="regPassword" placeholder="请设置密码">
+        <input type="password" id="regConfirmPwd" placeholder="请确认密码">
+        <button onclick="handleRegister()">注册</button>
+        <p class="switch-tip">已有账号？<a href="javascript:;" onclick="showLogin()">返回登录</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 头部区域：Logo + 导航菜单（固定+浮动） -->
+  <header class="header">
+    <div class="logo">
+      <!-- <img src="./img/logo.png" alt="图书商城Logo"> -->
+    </div>
+    <nav class="nav">
+      <ul>
+        <li><a href="#">首页</a></li>
+        <li><a href="#">图书分类</a></li>
+        <li><a href="#">热门推荐</a></li>
+        <li><a href="#">新书上市</a></li>
+        <li><a href="#">关于我们</a></li>
+      </ul>
+    </nav>
+    <!-- 新增：用户操作按钮 -->
+    <div class="user-action">
+      <span id="welcomeText" style="display: none;">欢迎，<span id="currentUser"></span></span>
+      <button id="loginBtn" onclick="openModal()">登录/注册</button>
+      <button id="logoutBtn" onclick="handleLogout()" style="display: none;">退出登录</button>
+    </div>
+  </header>
+
+  <!-- 主体内容区：三栏浮动布局 -->
+  <div class="main">
+    <!-- 左侧栏：图书分类导航（相对定位） -->
+    <aside class="left-bar">
+      <h3>图书分类</h3>
+      <ul class="category">
+        <li><a href="#">计算机技术</a></li>
+        <li><a href="#">文学小说</a></li>
+        <li><a href="#">历史传记</a></li>
+        <li><a href="#">科普读物</a></li>
+        <li><a href="#">经济管理</a></li>
+      </ul>
+    </aside>
+
+    <!-- 中间栏：图书展示区 -->
+    <section class="middle-bar">
+      <h3>图书展示</h3>
+      <div class="book-list">
+        <!-- 鼠标悬停效果：父相子绝 -->
+        <div class="book-item">
+          <img src="./img/HTML和css设计模式.jpg" alt="图书1">
+          <div class="book-desc">HTML和css设计模式</div>
+        </div>
+        <div class="book-item">
+          <img src="./img/JavaScript高级程序设计.jpg" alt="图书2">
+          <div class="book-desc">JavaScript高级程序设计</div>
+        </div>
+        <div class="book-item">
+          <img src="./img/python数据分析.jpg" alt="图书3">
+          <div class="book-desc">python数据分析</div>
+        </div>
+      </div>
+
+      <h3>热门推荐</h3>
+      <div class="hot-recommend">
+        <div class="hot-item">《算法导论》</div>
+        <div class="hot-item">《深入理解计算机系统》</div>
+        <div class="hot-item">《机器学习实战》</div>
+      </div>
+
+      <h3>新书上市</h3>
+      <table class="new-book">
+        <tr>
+          <th>书名</th>
+          <th>作者</th>
+          <th>价格</th>
+        </tr>
+        <tr>
+          <td>Vue3实战开发</td>
+          <td>张三</td>
+          <td>69.9元</td>
+        </tr>
+        <tr>
+          <td>TypeScript完全指南</td>
+          <td>李四</td>
+          <td>59.9元</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 右侧栏：促销信息（固定定位） -->
+    <aside class="right-bar">
+      <div class="ad">
+        <img src="./img/图书展销.jpg" alt="促销广告">
+        <p>全场图书8折起<br>满100元包邮</p>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // 页面加载时，检查本地是否有登录状态
+    window.onload = function() {
+      const currentUser = localStorage.getItem('currentUser');
+      if (currentUser) {
+        document.getElementById('welcomeText').style.display = 'inline-block';
+        document.getElementById('currentUser').textContent = currentUser;
+        document.getElementById('loginBtn').style.display = 'none';
+        document.getElementById('logoutBtn').style.display = 'inline-block';
+        document.getElementById('loginModal').style.display = 'none';
+      }
+    }
+
+    // 打开登录弹窗
+    function openModal() {
+      document.getElementById('loginModal').style.display = 'flex';
+      showLogin(); // 默认显示登录表单
+    }
+
+    // 关闭弹窗（点击遮罩层关闭）
+    document.getElementById('loginModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.style.display = 'none';
+      }
+    });
+
+    // 显示登录表单
+    function showLogin() {
+      document.getElementById('loginForm').style.display = 'block';
+      document.getElementById('registerForm').style.display = 'none';
+    }
+
+    // 显示注册表单
+    function showRegister() {
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('registerForm').style.display = 'block';
+    }
+
+    // 注册逻辑：用户信息存入localStorage
+    function handleRegister() {
+      const username = document.getElementById('regUsername').value.trim();
+      const password = document.getElementById('regPassword').value.trim();
+      const confirmPwd = document.getElementById('regConfirmPwd').value.trim();
+
+      if (!username || !password || !confirmPwd) {
+        alert('请填写完整信息！');
+        return;
+      }
+      if (password !== confirmPwd) {
+        alert('两次密码不一致！');
+        return;
+      }
+
+      // 获取已注册用户列表
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      // 检查用户名是否已存在
+      if (users.find(u => u.username === username)) {
+        alert('用户名已存在！');
+        return;
+      }
+
+      // 保存用户信息
+      users.push({ username, password });
+      localStorage.setItem('users', JSON.stringify(users));
+      alert('注册成功！请登录');
+      showLogin(); // 注册成功后切换回登录表单
+    }
+
+    // 登录逻辑：和localStorage中的用户信息比对验证
+    function handleLogin() {
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+
+      if (!username || !password) {
+        alert('请输入用户名和密码！');
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      const user = users.find(u => u.username === username && u.password === password);
+
+      if (user) {
+        alert('登录成功！');
+        localStorage.setItem('currentUser', username); // 记录当前登录用户
+        document.getElementById('loginModal').style.display = 'none';
+        // 更新头部用户状态
+        document.getElementById('welcomeText').style.display = 'inline-block';
+        document.getElementById('currentUser').textContent = username;
+        document.getElementById('loginBtn').style.display = 'none';
+        document.getElementById('logoutBtn').style.display = 'inline-block';
+      } else {
+        alert('用户名或密码错误！');
+      }
+    }
+
+    // 退出登录
+    function handleLogout() {
+      localStorage.removeItem('currentUser');
+      alert('已退出登录');
+      // 重置用户状态
+      document.getElementById('welcomeText').style.display = 'none';
+      document.getElementById('loginBtn').style.display = 'inline-block';
+      document.getElementById('logoutBtn').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
